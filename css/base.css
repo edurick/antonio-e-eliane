@@ -1,0 +1,146 @@
+/* Base comum às variações: reset, estados de abertura, som, toast e Pix */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Abertura: enquanto não abre, o convite fica escondido e a página não rola */
+body:not(.is-open) {
+  overflow: hidden;
+  height: 100svh;
+}
+body:not(.is-open) .convite {
+  visibility: hidden;
+}
+body.is-open .abertura {
+  display: none;
+}
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+/* Modo revisão (?aberto): sem animações */
+.revisao *,
+.revisao *::before,
+.revisao *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Botão de som */
+.som {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 30;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+}
+.som svg {
+  width: 20px;
+  height: 20px;
+}
+.som .som-off {
+  display: none;
+}
+.som:not(.is-playing) .som-on {
+  display: none;
+}
+.som:not(.is-playing) .som-off {
+  display: block;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(76px, calc(env(safe-area-inset-bottom) + 70px));
+  z-index: 40;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  pointer-events: none;
+  max-width: min(88vw, 360px);
+  padding: 12px 18px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.35;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Pix */
+.pix-qr svg {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.pix-aviso {
+  margin: 0;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.pix-chave {
+  word-break: break-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
